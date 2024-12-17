@@ -35,13 +35,11 @@ load_folder_name_target: "../../load_profiles/2021_TEXAS"
 
 #server URI
 protocol: "http"
-host: "DCX-APPDOCK-D01.epri.com"
+host: "localhost"
 port: "8000"
 
 # Authentication
-username: "admin" # Input in create_nc_files.py , db_imports.py
-password: "Deft303@" # Input in create_nc_files.py , db_imports.py
+username: "admin" 
+password: "Deft303@" 
 
-# Development settings
-# Please do not modify these as they are reserved for development and testing
 

@@ -46,7 +46,7 @@ sync_files_enabled: "yes"
 # remote_share - assumes demo is run from remote machine and
 # server backend will perform copy operations from remote share
 # to the remote backend directory target
-sync_type: "remote_share" # local, remote_share
+sync_type: "local" # local, remote_share
 
 # these are source files and you should only change file names
 # and not paths to them as paths are static for both local and

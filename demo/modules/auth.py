@@ -14,10 +14,10 @@ proxies = {
 
 def setup_auth(config):
     global access_token, protocol, host, port
-    protocol = config.get("protocol","https")
+    protocol = config.get("protocol", "http")
     host = config.get("host", "localhost")
     port = config.get("port", "8000")
- 
+
     from .api import get_access_token
 
     logger = configure_logger()

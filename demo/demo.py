@@ -43,7 +43,7 @@ def main():
     logger.info(f"Exported NC files: {historical_names}, {projected_names}")
     weather_files_list = [list(pair) for pair in zip(historical_names, projected_names)]
     logger.info(f"Weather files list: {weather_files_list}")
-    power_systems = [power_systems_input[:] for _ in range(11)]
+    power_systems = [power_systems_input[:] for _ in range(len(weather_files_list))]
 
     process_projects(config, weather_files_list, power_systems, risk_models)
 

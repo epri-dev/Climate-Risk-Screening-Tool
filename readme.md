@@ -1,66 +1,98 @@
-# Project initialization
-## Start the containers
-- ./up.sh
-## Drop existing db:
-- open new terminal window and cd into the app root folder 
-- cd into db_scripts directory
-- then run: ./drop_db.sh 
-## Then import core db: 
-- cd into db_scripts directory
-- then run: ./import_clean_db.sh
+# Climate RiSc-Tool
 
-# Setting up files
-## General information
-In demo folder there is input folder. This folder contains following folders:
-- load_profiles 
-- locations
-- nc_files
-- power_systems
-- risk_models
-Files put into first 3 folders need to be synced. power_systems and risk_model files
-are sent directly to an endpoint and they don't need to be synced. 
+Climate RiSc Tool provides a free, publicly accessible, open-source platform for calculating, understanding, and indentiying climate impacts in power systems. While power system tools struggle to integrate large climate datasets, RiSc provides a fast and approximate method for identifying time periods and events of potential high risk of energy shortfalls across many Global Climate Models (GCMs), Shared Socioeconomic Pathways (SSPs) and with granular time and geospatial resoltions. High-Impact Low Frequency events can be used to facilitate climate-informed integrated system planning and guide resilience and adaptation strategies when properly integrating them in capacity expansion, resource adequacy and production cost models. RiSc also facilitates the understanding of structural system vulnerabilities of plausible future capacity buildout scenarios. It allows to assess how climate change will impact the power system under different horizons and scenarios. 
 
-## Running both demo and server on local machine
-### Using automated sync
-Copy your files to respective folders in demo/input folder.
-Set these flags in config.yml:
-- sync_files_enabled: "yes"
-- sync_type: "local"
-And these in sysconfig.yml (file names are just an example). These values assume demo folder is in the app root folder (where deft.yml file is on the same level):
-- src_predictive_target: "../nc_files/Texas_2035_Projected_Data.nc"
-- src_historical_target: "../nc_files/Texas_Historical_Data.nc"
-- weather_station_file_target: "../power_system_csv_files/station_location_texas.csv"
-- load_folder_name_target: "../load_profiles/2035_TEXAS"
-On each run this method will copy the files from input folder to the root respective folder. 
-If files are big and you don't mind maintaining files in input and root (as opposed to only in input folder) folder you can use manual option.
-### Manually
-Set this flag in config.yml:
-- sync_files_enabled: "no"
-Copy load_profiles, locations and nc_files to root respective folders (where deft.yml is located) 
+Climate RiSc was developed as part of the EPRI Resource Adequacy Iniatiave and Climate READi. EPRI plans to support continuing updates and enhancements.
 
-## Running demo on local and server on remote machine
-Set these flags in config.yml:
-- sync_files_enabled: "yes"
-- sync_type: "remote_share"
-In deft.yml on server add volume to backend service called share, for example:
-backend:
-    ...
-    volumes:
-      - ./share:/mnt/share
-Add folders nc_files, locations and load_profiles to the share and copy files to the share.
+## Getting Started
 
-## Running demo from container on local or remote machine
-You can do "docker exec -it deft_backend_1 bash" to enter container and tun demo from there.
-This is if you for example don't want to setup python virtual environment and dependencies on your local machine.
-For this case everythins is the same as in "Running both demo and server on local machine" except that relative path will be one folder more back as demo is now now in root folder but in root/backend/. SysConfig file has by default this config, like so:
-- src_predictive_target: "../../nc_files/Texas_2035_Projected_Data.nc"
-- src_historical_target: "../../nc_files/Texas_Historical_Data.nc"
-- weather_station_file_target: "../../power_system_csv_files/station_location_texas.csv"
-- load_folder_name_target: "../../load_profiles/2035_TEXAS"
-If you want to avoid copying of files same as in the first case you can choose to do it manually and the process is the same as in the first case
+These instruction will help you to deploy RiSc on a remote/enterpise server and run a demo case. See the Software Manual for more detailed information including screenshots.
 
-# Issues
-## Backend cannot start (Waiting for postgres, or pip cannot reach server):
-`docker stop $(docker ps -aq) && sudo systemctl restart NetworkManager docker`
+### Installation
 
+1. #### Clone/download this repository onto your server.
 
+	Get Git installed on your server.
+
+	Navigate to a folder on your server where you want to place the tool. 
+
+	Enter the following command from a terminal/prompt to 'clone' the repo and download it to your computer:
+        ```
+        git clone  https://github.com/epri-dev/Climate-RiSc-Tool.git
+        ```
+	When cloning a repo with 'git clone', if you do not specify a new directory as the last argument (as shown above),
+	it will be named `Climate-RiSc-Tool`. Alternatively, you can specify this and name it as you please. 
+        
+	Note: You can also clone your repo on your local computer and transfer it to the server through a mount or SFTP.
+
+2. #### Pull and load the docker image
+
+	Get docker installed on your server. 
+	
+	When risctool docker image is provided as .tar file in this repo. run the command: `docker load -i risctool_docker.tar`. 
+
+	If the docker image is provided through a public registry run docker `docker pull risctool:1.0`. If no tag is specified, Docker will pull the latest tag by default.
+ 	
+ 	Finally verity that the image is loaded `docker images`.
+
+	Note: You might you need must have privileges (e.g., sudo in bash) to run docker commands including pulling and running docker images. 
+
+3. #### Run the application
+	
+	Docker compose file `deft.yml` contain all the required configuration settings to run the containers. However, to run the tool from your local laptop (otherwise comment this line using #) you will have to modify and specify the mount path in the docker compose backend volumes  `<your_mount_path>/input:/code/share` to your own path. 
+
+	Finally, execute `./up.sh` to run the containers and `./down.sh` to stop and remove them. Note: you might need priviledges to perform this (e.g., `sudo`) 
+	
+	Make sure the .env file is available in the application directory
+
+### Running Your First Case: DEMO
+
+This version comes with a demo datset to test the application. The public input data is specific of the Texas power system. 
+
+1. #### Configuration settings
+	Navigate to the `demo` folder. There are two files  `config.yml` and  `sysconfig.yml`. Both are ready to be used when running the tool locally (on your server)
+
+	If you want to run the tool remotely (on your local laptop) in the `config.yml` you need to change `sync_type` from 'local' to 'remote_share'. In addition, in `sysconfig.yml` you need to change the `hostname`. 
+
+	Note: Username and password should not be changed. 
+
+2. #### Running the tool locally (on your server)
+
+	You need to access the docker container running this command `docker exec -it deft-backend-1 bash`. 
+	
+	Make sure that the input data has been correctly transferred to the `cd backend/demo/input` folder inside the container. Run `docker cp /home/Climate-RiSc-Tool/demo/input/ deft-backend-1:/code/backend/demo/ `
+
+	Finally, run the case executing `python demo.py` in the demo folder within the container.
+
+	Solution will appear in the container `backend/demo/output` folder. You can export this running `docker cp deft-backend-1:/code/backend/demo/output /home/Climate-RiSc-Tool/demo/`
+
+3. #### Running the tool remotely (on your local computer)
+	
+	After changing configuration settings accordingly as decribed in step 1 and configure the mount (heavy files are transferred through this channel).
+	
+	Then, run the python demo.py script on your local machine:  `python demo.py` 
+
+	Note: remember to set-up the mount path as volume in the deft.yml file (docker-compose file)
+
+## Deployment
+
+The application is designed to run on enterprise environments where deployment is secure and not publicly exposed to the internet. A docker-proxy set-up to encript http requests through https is recommended. 
+
+## Versioning
+
+This is version 0.1 (1/1/2025)
+
+## Authors
+
+* **Amir Cicak**
+* **Juan Carlos Martin**
+* **Eamonn Lannoye**
+
+## Contributing
+Pull requests are welcome. For major changes, please contact the team to discuss what you would like to change.
+
+Please make sure to update tests as appropriate.
+
+## License
+
+This project is licensed under the BSD (3-clause) License - see [LICENSE.txt](./LICENSE.txt).

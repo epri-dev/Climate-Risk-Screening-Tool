@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'REDACTED_DJANGO_SECRET_KEY'
+SECRET_KEY = os.environ.get('DJANGO_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
@@ -85,7 +85,7 @@ DATABASES = {
         'USER': 'deft',
         'HOST': 'deft_db_1',
         'PORT': '5432',
-        'PASSWORD': 'REDACTED_DB_PASSWORD',
+        'PASSWORD': os.environ.get('DB_PASSWORD'),
         'CHARSET': 'utf8',
         'TEST': {
             'NAME': 'test_deft',
