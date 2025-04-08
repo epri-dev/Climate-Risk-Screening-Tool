@@ -42,12 +42,12 @@ These instruction will help you to deploy RiSc on a remote/enterpise server and 
 	Docker compose file `deft.yml` contain all the required configuration settings to run the containers. However, to run the tool remotly (otherwise comment this line using #) you will have to modify and specify the mount path in the docker compose backend volumes  `<your_mount_path>/input:/code/share` to your own path. 
 
 	Make sure the .env file is available in the application root directory. DB_PASSWORD and DJANGO_KEY variables should be specify. To create the env file run `nano .env` and then paste 
-        ```
-           DB_PASSWORD=your_secure_db_password_here
-           DJANGO_KEY=your_secure_django_secret_key_here
-        ```
+    ```
+    DB_PASSWORD=your_secure_db_password_here
+    DJANGO_KEY=your_secure_django_secret_key_here
+    ```
 
-        Note: To generate a strong Django key, you can use `python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"`	
+    Note: To generate a strong Django key, you can use `python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"`	
 
 	Execute `./up.sh` to run the containers and `./down.sh` to stop and remove them. 
 	
