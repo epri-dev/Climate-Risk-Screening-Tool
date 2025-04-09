@@ -21,9 +21,14 @@ These instruction will help you to deploy RiSc on a remote/enterpise server and 
         git clone  https://github.com/epri-dev/Risk-Screening-Tool.git
         ```
 	When cloning a repo with 'git clone', if you do not specify a new directory as the last argument (as shown above),
-	it will be named `Risk-Screening-Tool`. Alternatively, you can specify this and name it as you please. 
+	it will be named `Risk-Screening-Tool`. Alternatively, you can specify this and name it as you please.
+
+	Create the docker volumes in the Risk-Screening-Tool root directory:
+	    ```
+        mkdir -p /Risk-Screening-Tool/{ power_systems, nc_files, risk_result_reports, load_profiles, risk_models, risk_models_xlsx_files, power_system_csv_files}
+        ```
         
-	Note: Make sure your files have all permissions running `chmod -R a+rwx Risk-Screening-Tool` in your server.
+	Make sure your files have all permissions running `chmod -R a+rwx Risk-Screening-Tool` in your server.
 
 2. #### Pull and load the docker image
 
@@ -69,15 +74,17 @@ This version comes with a demo datset to test the application. The public input 
 
 	If you want to run the tool remotely (on your local laptop) in the `config.yml` you need to change `sync_type` from 'local' to 'remote_share'. In addition, in `sysconfig.yml` you need to change the `hostname` and specify the mount path (See step 3 in the installation process). 
 
-	Important: If it's the first time running the demo you need to import the clean initial database. From the project root, navigate to db_scripts and run: `./import_clean_db.sh` this will import the clean-2024.sql with default configuration values (e.g., techonologies, weather variables, etc)
+	Important: If it's the first time running the demo you need to import the clean initial database. From the project root, navigate to db_scripts and run: `./import_clean_db.sh` this will import the clean-2024.sql with default configuration values (e.g.,weather variables, etc). Note: Some tables might already exist raising an error message
 
 2. #### Running the tool locally (on your server)
 
-	You need to access the docker container running this command `docker exec -it deft-backend-1 bash`. 
-	
 	Make sure that the input data has been correctly transferred to the `cd backend/demo/input` folder inside the container. Run `docker cp /home/Risk-Screening-Tool/demo/input/ deft-backend-1:/code/backend/demo/ `
 
-	Finally, run the case executing `python demo.py` in the demo folder within the container.
+	Configuration files (config and sysconfig.yml) are located inside Risk-Screening-Tool/demo directory. Use `nano` to modify them as required. Save the files and transfer them inside the container running `docker cp /home/Risk-Screening-Tool/demo/config.yml deft-backend-1:/code/backend/demo/ && docker cp /home/Risk-Screening-Tool/demo/sysconfig.yml deft-backend-1:/code/backend/demo/` 
+	
+	Once all the configuration and input data has been transfer to the container, you need to access the docker container running this command `docker exec -it deft-backend-1 bash`. 
+	
+	To run a case execute `python demo.py` in the /code/backend/demo folder within the container.
 
 	Solution will appear in the container `backend/demo/output` folder. You can export this running `docker cp deft-backend-1:/code/backend/demo/output /home/Risk-Screening-Tool/demo/`
 
