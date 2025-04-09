@@ -74,15 +74,18 @@ This version comes with a demo datset to test the application. The public input 
 
 	If you want to run the tool remotely (on your local laptop) in the `config.yml` you need to change `sync_type` from 'local' to 'remote_share'. In addition, in `sysconfig.yml` you need to change the `hostname` and specify the mount path (See step 3 in the installation process). 
 
-	Important: If it's the first time running the demo you need to import the clean initial database. From the project root, navigate to db_scripts and run: `./import_clean_db.sh` this will import the clean-2024.sql with default configuration values (e.g.,weather variables, etc). Note: Some tables might already exist raising an error message
+	Important: If it's the first time running the demo you need to import the clean initial database. From the project root run: `./db_scripts/import_clean_db.sh` this will import the clean-2024.sql with default configuration values (e.g.,weather variables, etc). Note: Some tables might already exist raising an error message
 
 2. #### Running the tool locally (on your server)
 
-	Make sure that the input data has been correctly transferred to the `cd backend/demo/input` folder inside the container. Run `docker cp /home/Risk-Screening-Tool/demo/input/ deft-backend-1:/code/backend/demo/ `
-
-	Configuration files (config and sysconfig.yml) are located inside Risk-Screening-Tool/demo directory. Use `nano` to modify them as required. Save the files and transfer them inside the container running `docker cp /home/Risk-Screening-Tool/demo/config.yml deft-backend-1:/code/backend/demo/ && docker cp /home/Risk-Screening-Tool/demo/sysconfig.yml deft-backend-1:/code/backend/demo/` 
+	All input data (Risk-Screening-Tool/demo/input) and configuration settings (Risk-Screening-Tool/demo/config and sysconfig.yml) need to be imported to the docker container. Use `nano` to modify configuration files as required.
 	
-	Once all the configuration and input data has been transfer to the container, you need to access the docker container running this command `docker exec -it deft-backend-1 bash`. 
+	To transfer them inside the container run:
+	```
+	docker cp demo/input/ deft-backend-1:/code/backend/demo/ 
+	docker cp demo/config.yml deft-backend-1:/code/backend/demo/ && docker cp demo/sysconfig.yml deft-backend-1:/code/backend/demo/
+	```
+	Access the docker container running this command `docker exec -it deft-backend-1 bash` and make sure data has been correctly transferred using `cd /backend/demo/ && ls -lp`
 	
 	To run a case execute `python demo.py` in the /code/backend/demo folder within the container.
 
