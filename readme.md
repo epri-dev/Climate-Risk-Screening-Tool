@@ -23,12 +23,12 @@ These instruction will help you to deploy RiSc on a remote/enterpise server and 
 	When cloning a repo with 'git clone', if you do not specify a new directory as the last argument (as shown above),
 	it will be named `Risk-Screening-Tool`. Alternatively, you can specify this and name it as you please.
 
-	Create the docker volumes in the Risk-Screening-Tool root directory:
-	    ```
-        mkdir -p /Risk-Screening-Tool/{ power_systems, nc_files, risk_result_reports, load_profiles, risk_models, risk_models_xlsx_files, power_system_csv_files}
-        ```
-        
-	Make sure your files have all permissions running `chmod -R a+rwx Risk-Screening-Tool` in your server.
+	Create the docker volumes in the Risk-Screening-Tool root directory and make sure your files have all permissions:
+	```
+    cd Risk-Screening-Tool
+	mkdir power_systems nc_files risk_result_reports load_profiles risk_models risk_models_xlsx_files power_system_csv_files
+    chmod -R a+rwx .
+	```
 
 2. #### Pull and load the docker image
 
