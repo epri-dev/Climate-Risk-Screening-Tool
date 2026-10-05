@@ -1,0 +1,12 @@
+# Environment / secrets
+.env
+.env.*
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Logs
+logs/
+*.log
