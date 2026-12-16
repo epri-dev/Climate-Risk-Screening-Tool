@@ -19,7 +19,7 @@ fsspec==2022.5.0
 geographiclib==1.52
 geopandas==0.14.2
 geopy==2.2.0
-idna==3.10
+idna==3.15
 inflection==0.5.1
 iniconfig==1.1.1
 locket==1.0.0
