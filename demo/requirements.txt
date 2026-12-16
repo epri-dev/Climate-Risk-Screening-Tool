@@ -49,6 +49,6 @@ tablib==3.6.1
 tomli==2.0.1
 toolz==0.12.1
 uritemplate==4.1.1
-urllib3==2.2.3
+urllib3==2.8.0
 xarray==2024.9.0
 XlsxWriter==3.0.3
