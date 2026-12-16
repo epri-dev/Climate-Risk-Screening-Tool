@@ -15,7 +15,7 @@ djangorestframework-simplejwt==5.3.1
 drf-yasg==1.21.8
 et-xmlfile==1.1.0
 fiona==1.10.1
-fsspec==2022.5.0
+fsspec==2026.6.0
 geographiclib==1.52
 geopandas==0.14.2
 geopy==2.2.0
